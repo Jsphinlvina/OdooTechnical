@@ -1,0 +1,18 @@
+from odoo import fields, models
+
+class AsetItem(models.Model):
+    _name = "aset.item"
+    _description = "Aset Item"
+
+    name = fields.Char(string="Nama Aset", required=True)
+    code = fields.Char(string="Kode", required=True)
+    category = fields.Selection(
+        [ ("laptop", "Laptop"), ("proyektor", "Proyektor"), ("lainnya", "Lainnya") ],
+        string="Kategori",
+    )
+    condition = fields.Selection(
+        [ ("baik", "Baik"), ("rusak", "Rusak") ],
+        string="Kondisi",
+        default="baik",
+    )
+    note = fields.Text(string="Catatan")
