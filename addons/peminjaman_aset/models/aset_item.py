@@ -16,3 +16,6 @@ class AsetItem(models.Model):
         default="baik",
     )
     note = fields.Text(string="Catatan")
+    
+    purchase_date = fields.Date(string="Tanggal Beli")
+    price = fields.Float(string="Harga")
