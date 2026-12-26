@@ -1,5 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+   <!-- 1 List -->
+   <record id="view_aset_item_list" model="ir.ui.view">
+      <field name="name">aset.item.list</field>
+      <field name="model">aset.item</field>
+      <field name="arch" type="xml">
+         <list>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="category"/>
+            <field name="condition" widget="badge" decoration-success="condition == 'baik'" decoration-danger="condition == 'rusak'" />
+         </list>
+      </field>
+   </record>
+
+   <!-- 2. Form -->
+   <record id="aset_item_view_form" model="ir.ui.view">
+      <field name="name">aset.item.form</field>
+      <field name="model">aset.item</field>
+      <field name="arch" type="xml">
+         <form>
+            <sheet>
+               <div class="oe_title">
+                  <h1>
+                     <field name="name" placeholder="Nama aset"/>
+                  </h1>
+               </div>
+               <group>
+                  <group>
+                     <field name="code"/>
+                     <field name="category"/>
+                  </group>
+                  <group>
+                     <field name="condition"/>
+                  </group>
+               </group>
+               <notebook>
+                  <page string="Catatan">
+                     <field name="notes" placeholder="Tuliskan catatan..."/>
+                  </page>
+               </notebook>
+            </sheet>
+         </form>
+      </field>
+   </record>
+
+   <!-- 3. Search -->
+   <record id="aset_item_view_search" model="ir.ui.view">
+      <field name="name">aset.item.search</field>
+      <field name="model">aset.item</field>
+      <field name="arch" type="xml">
+         <search>
+            <field name="name"/>
+            <field name="code"/>
+            <filter name="filter_rusak" string="Rusak" domain="[('condition','=','rusak')]"/>
+            <group>
+               <filter name="group_category" string="Kategori" context="{'group_by':'category'}"/>
+            </group>
+         </search>
+      </field>
+   </record>
+
+   <!-- Action & Menu -->
    <record id="aset_item_action" model="ir.actions.act_window">
       <field name="name">Aset Item</field>
       <field name="res_model">aset.item</field>
