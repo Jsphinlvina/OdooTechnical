@@ -33,11 +33,13 @@
                   </group>
                   <group>
                      <field name="condition"/>
+                     <field name="purchase_date"/>
+                     <field name="price"/>
                   </group>
                </group>
                <notebook>
                   <page string="Catatan">
-                     <field name="notes" placeholder="Tuliskan catatan..."/>
+                     <field name="note" placeholder="Tuliskan catatan..."/>
                   </page>
                </notebook>
             </sheet>
