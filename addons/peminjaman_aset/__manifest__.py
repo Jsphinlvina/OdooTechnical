@@ -5,6 +5,7 @@
     "data" : [
         "security/ir.model.access.csv",
         "views/aset_item_views.xml",
+        "views/aset_loan_views.xml",
     ],
     "application" : True,
     "license" : "LGPL-3",

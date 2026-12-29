@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_aset_item_user,aset.item.user,model_aset_item,base.group_user,1,1,1,0
 access_aset_item_admin,aset.item.admin,model_aset_item,base.group_system,1,1,1,1
+access_aset_loan_user,aset.loan.user,model_aset_loan,base.group_user,1,1,1,1

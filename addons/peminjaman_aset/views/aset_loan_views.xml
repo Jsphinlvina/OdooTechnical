@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <record id="aset_loan_action" model="ir.actions.act_window">
+      <field name="name">Peminjaman</field>
+      <field name="res_model">aset.loan</field>
+      <field name="view_mode">list,form</field>
+   </record>
+   <menuitem id="aset_loan_menu" name="Peminjaman" parent="aset_menu_root" action="aset_loan_action"/>
+</odoo>

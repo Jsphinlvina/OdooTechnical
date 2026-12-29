@@ -19,3 +19,5 @@ class AsetItem(models.Model):
     
     purchase_date = fields.Date(string="Tanggal Beli")
     price = fields.Float(string="Harga")
+    
+    loan_ids = fields.One2many("aset.loan", "asset_id", string="Riwayat Peminjaman")
