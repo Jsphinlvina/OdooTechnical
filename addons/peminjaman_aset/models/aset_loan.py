@@ -1,5 +1,5 @@
-from odoo import fields, models
-from odoo.expections import ValidationError
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 class AsetLoan(models.Model):
     _name = "aset.loan"
@@ -15,10 +15,10 @@ class AsetLoan(models.Model):
     @api.depends("date_start", "date_end")
     def _compute_duration(self):
       for loan in self:
-        if loan.date_start and loan.end_date:
+        if loan.date_start and loan.date_end:
           loan.duration = (loan.date_end - loan.date_start).days + 1
         else:
-          loan.duratoin = 0
+          loan.duration = 0
 
     @api.constrains("asset_id", "date_start", "date_end")
     def _check_tanggal(self):
